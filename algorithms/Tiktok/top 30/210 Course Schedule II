@@ -3,14 +3,17 @@
 class Solution:
     def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
         in_degree = [0] * numCourses
-        adj = [[] for _ in range(numCourses)] 
+        adj = defaultdict(list)
 
         # b -> a：修完 b 才能修 a
         for a, b in prerequisites:
             adj[b].append(a)
             in_degree[a] += 1
 
-        queue = deque(i for i in range(numCourses) if in_degree[i] ==0)
+        queue = deque()
+        for i in range(numCourses):
+            if in_degree[i] ==0:
+                queue.append(i)
         order = []
 
         while queue:
@@ -21,7 +24,9 @@ class Solution:
                 if in_degree[nxt] == 0:
                     queue.append(nxt)
 
-        return order if len(order) == numCourses else []
+        if len(order) == numCourses:
+            return order
+        return []
 
 TC: O(V+E)
 SC: O(V+E)
