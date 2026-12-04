@@ -16,6 +16,7 @@ class Solution:
 
         while queue:
             curr = queue.popleft()
+            visited_count += 1
             for next in adj[curr]:
                 in_degree[next] -= 1
                 if in_degree[next] == 0:
