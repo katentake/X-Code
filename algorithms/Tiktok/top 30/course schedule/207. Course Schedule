@@ -1,3 +1,4 @@
+#Method: Topy sort & BFS
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
         adj = defaultdict(list)

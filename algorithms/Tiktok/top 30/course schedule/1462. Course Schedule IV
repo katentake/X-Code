@@ -1,0 +1,34 @@
+#Method: Topy sort & BFS
+
+class Solution:
+    def checkIfPrerequisite(self, numCourses: int, prerequisites: List[List[int]], queries: List[List[int]]) -> list[bool]:
+        adj = defaultdict(list)
+        in_degree = [0] * numCourses
+
+        for a, b in prerequisites:
+            adj[a].append(b)
+            in_degree[b] += 1
+
+        queue = deque()
+        for i in range(numCourses):
+            if in_degree[i] == 0:
+                queue.append(i)
+        ancestors = [0] * numCourses
+
+        while queue:
+            curr = queue.popleft()
+            for next in adj[curr]:
+                ancestors[next] |= ancestors[curr] | (1 << curr)
+                in_degree[next] -= 1
+                if in_degree[next] == 0:
+                    queue.append(next)
+
+        res = []
+        for curr, next in queries:
+            if ((ancestors[next] >> curr)&1) == 0:
+                res.append(False)
+            else:
+                res.append(True)
+        return res     
+
+ 
