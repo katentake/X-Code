@@ -1,0 +1,30 @@
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+        adj = defaultdict(list)
+        in_degree = [0] * numCourses
+
+        for a, b in prerequisites:
+            adj[b].append(a)
+            in_degree[a] += 1
+
+        queue = deque()
+        for i in range(numCourses):
+            if in_degree[i] == 0:
+            queue.append(i)
+        visited_count = 0
+
+        while queue:
+            curr = queue.popleft()
+            for next in adj[curr]:
+                in_degree[next] -= 1
+                if in_degree[next] == 0:
+                    queue.append(next)
+
+        return visited_count == numCourses
+
+
+TC: O(V+E)
+SC: O(V+E)
+
+
+        
