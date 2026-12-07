@@ -1,0 +1,37 @@
+#Method: max_heap + 
+
+import heapq
+from collections import Counter, deque
+
+
+def leastInterval_heap(tasks: list[str], n: int) -> int:
+    count = Counter(tasks)
+    # Python 的 heapq 是最小堆，存负数模拟最大堆
+    max_heap = []
+    for cnt in count.values():
+        max_heap.append(-cnt)
+    heapq.heapify(max_heap)
+
+    time = 0
+    # 冷却队列元素为 (可用时间点 ready_time, 剩余次数的负数 neg_rem)
+    cooldown = deque()
+
+    while max_heap or cooldown:
+        time += 1
+
+        # 1. 将冷却时间已到的任务重新放回最大堆
+        if cooldown and cooldown[0][0] == time:
+            _, neg_rem = cooldown.popleft()
+            heapq.heappush(max_heap, neg_rem)
+
+        # 2. 贪心执行当前剩余频次最高的任务
+        if max_heap:
+            neg_rem = heapq.heappop(max_heap)
+            rem = -neg_rem - 1
+            if rem > 0:
+                cooldown.append((time + n + 1, -rem))
+        else:
+            # 堆为空但冷却队列非空，说明只能 idle；可直接跳到下一个可用时间点
+            time = cooldown[0][0] - 1
+
+    return time
