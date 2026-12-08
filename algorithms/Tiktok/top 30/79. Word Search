@@ -1,0 +1,43 @@
+#Method: DFS
+
+class Solution:
+    def exist(self, board: list[[list[int]]], word: str) -> bool:
+        rows, cols = len(board), len(board[0])
+
+        def dfs(r: int, c:int, idx: int) -> bool:
+            # 1. 成功匹配完整单词
+            if idex == len(word):
+                return True
+            
+            # 2. 越界或当前字符不匹配（包含已访问的 '#'）
+            if r < 0 or r >=rows or c <0 or c >= cols or board[r][c] != word[idx]:
+                return False
+
+            # 3. 标记当前格子为已访问（原地修改，省空间）
+            temp = board[r][c]
+            board[r][c] == "#"
+
+            directions = (
+                dfs(r+1, c, idx+1)
+                or dfs(r-1, c, idx+1)
+                or dfs(r, c+1, idx+1)
+                or dfs(r, c-1, idx+1)
+            )
+
+            # 5. 回溯：恢复现场
+            board[r][c] = temp
+            return directions
+
+        for r in range(rows):
+            for c in range(cols):
+                if board[r][c] == word[0] and dfs(r, c, 0):
+                    return True
+        return False
+
+
+TC: O(M*N*3^L) 
+SC: O(L)
+
+
+
+            
