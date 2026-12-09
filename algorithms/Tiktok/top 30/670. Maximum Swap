@@ -1,0 +1,26 @@
+#Method: greedy
+
+class Solution:
+    def maximumSwap(self, num: int) -> int:
+        digits = list(str(num))
+        n = len(digits)
+
+        # 记录 0-9 每个数字最后出现的索引
+        last = [-1]*10
+        for i, ch in enumerate(digits):
+            last[int(ch)] = i 
+
+        # 从高位到低位扫描，寻找第一个可以换大的位置
+        for i, ch in enumerate(digits):
+            curr = int(ch)
+            # 从大到小找比 cur 大的数字，确保换过去的是最大的可能值
+            for d in range(9, curr, -1):
+                if last[d] > i:
+                    digits[i], digits[last[d]] = digits[last[d]], digits[i]
+                return int("".join(digits))
+
+        return num
+
+TC: O(N)
+SC: O(1)
+
