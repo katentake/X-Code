@@ -1,4 +1,4 @@
-#Method: 
+#Method: time sort + 一次线性扫描相邻区间
 
 class Solution:
     def canAttendMeetings(self, intervals: List[List[int]]) -> bool:
@@ -6,7 +6,7 @@ class Solution:
         
         for i in range(1, len(intervals)):
             # 当前会议开始时间早于上一场结束时间 -> 冲突
-            if intervals[i-1][i] > intervals[i][0]:
+            if intervals[i-1][1] > intervals[i][0]:
                 return False
 
         return True
